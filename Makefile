@@ -123,3 +123,12 @@ build:
 	go build -mod=readonly $(BUILD_FLAGS) -o build/$(APPNAME)d ./cmd/$(APPNAME)d
 
 .PHONY: spec serve smoke-test build
+
+# The website in docs/: chain.json comes from chain.yaml. For the public site,
+# pass the public endpoints: make site RPC=https://rpc.example REST=https://api.example
+RPC ?= http://localhost:26657
+REST ?= http://localhost:1317
+site:
+	go run ./tools/sitegen -rpc $(RPC) -rest $(REST)
+
+.PHONY: site

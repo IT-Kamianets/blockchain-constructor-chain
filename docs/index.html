@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Chain explorer</title>
+	<meta name="description" content="Status, blocks, transactions, accounts, validators and tokens of the chain, and how to connect." />
+	<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+	<a class="skip" href="#main">Skip to content</a>
+	<header class="top">
+		<div class="wrap top-row">
+			<a class="brand" href="#/" id="brand">Chain</a>
+			<nav aria-label="Sections">
+				<a href="#/">Overview</a>
+				<a href="#/blocks">Blocks</a>
+				<a href="#/validators">Validators</a>
+				<a href="#/tokens">Tokens</a>
+				<a href="#/connect">Connect</a>
+			</nav>
+			<form class="search" id="search" role="search">
+				<label class="sr-only" for="q">Block height, transaction hash or address</label>
+				<input id="q" name="q" placeholder="Height, tx hash or address" autocomplete="off" />
+				<button type="submit">Search</button>
+			</form>
+		</div>
+	</header>
+
+	<main id="main" class="wrap" tabindex="-1">
+		<p class="muted" id="loading">Loading the chain settings...</p>
+	</main>
+
+	<footer class="wrap foot">
+		<p>
+			A chain built with the
+			<a href="https://chain.itkamianets.com">IT Kamianets Chain Framework</a> on Cosmos SDK.
+			<a id="repo-link" href="#">Source</a>
+		</p>
+	</footer>
+
+	<script src="assets/app.js" type="module"></script>
+</body>
+</html>

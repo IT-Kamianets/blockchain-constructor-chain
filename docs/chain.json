@@ -1,0 +1,18 @@
+{
+  "chainId": "demo-local-1",
+  "name": "Demo Chain",
+  "description": "A chain created from the IT Kamianets Sovereign chain constructor.",
+  "prefix": "demo",
+  "coin": {
+    "name": "Demo Coin",
+    "symbol": "DEMO",
+    "base": "udemo",
+    "display": "demo",
+    "exponent": 6
+  },
+  "rpc": "http://localhost:26657",
+  "rest": "http://localhost:1317",
+  "gasPrice": "0.025",
+  "repository": "https://github.com/IT-Kamianets/blockchain-constructor-chain",
+  "network": "local"
+}
