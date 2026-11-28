@@ -8,12 +8,12 @@
 #
 # Environment:
 #   REPO=IT-Kamianets/blockchain-constructor-chain   owner/name on GitHub
-#   NAME=demod                                       the binary
+#   BINARY=demod                                     the binary
 #   PREFIX=~/.local/bin (or /usr/local/bin as root)  where to install
 set -euo pipefail
 
 REPO=${REPO:-IT-Kamianets/blockchain-constructor-chain}
-NAME=${NAME:-demod}
+BINARY=${BINARY:-demod}
 if [ -z "${PREFIX:-}" ]; then
   if [ "$(id -u)" = "0" ]; then PREFIX=/usr/local/bin; else PREFIX=$HOME/.local/bin; fi
 fi
@@ -44,16 +44,16 @@ if [ -z "$VERSION" ]; then
   [ -n "$VERSION" ] || { echo "no release found for $REPO" >&2; exit 1; }
 fi
 
-if $UPDATE && command -v "$NAME" >/dev/null; then
-  CURRENT=$("$NAME" version 2>/dev/null | awk '{print $NF}' || true)
+if $UPDATE && command -v "$BINARY" >/dev/null; then
+  CURRENT=$("$BINARY" version 2>/dev/null | awk '{print $NF}' || true)
   if [ "$CURRENT" = "$VERSION" ]; then
-    echo "$NAME $CURRENT is already the latest release"
+    echo "$BINARY $CURRENT is already the latest release"
     exit 0
   fi
-  echo "updating $NAME $CURRENT to $VERSION"
+  echo "updating $BINARY $CURRENT to $VERSION"
 fi
 
-ARCHIVE="${NAME}_${VERSION}_${OS}_${ARCH}.tar.gz"
+ARCHIVE="${BINARY}_${VERSION}_${OS}_${ARCH}.tar.gz"
 BASE="https://github.com/$REPO/releases/download/$VERSION"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
@@ -65,6 +65,6 @@ curl -fsSL "$BASE/checksums.txt" -o "$TMP/checksums.txt"
 
 tar -xzf "$TMP/$ARCHIVE" -C "$TMP"
 mkdir -p "$PREFIX"
-install -m 0755 "$TMP/${NAME}_${VERSION}_${OS}_${ARCH}/$NAME" "$PREFIX/$NAME"
-echo "installed  $PREFIX/$NAME $VERSION (checksum verified)"
+install -m 0755 "$TMP/${BINARY}_${VERSION}_${OS}_${ARCH}/$BINARY" "$PREFIX/$BINARY"
+echo "installed  $PREFIX/$BINARY $VERSION (checksum verified)"
 case ":$PATH:" in *":$PREFIX:"*) ;; *) echo "note       add $PREFIX to your PATH" ;; esac

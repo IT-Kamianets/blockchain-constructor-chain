@@ -9,12 +9,12 @@
 #   demod tx upgrade software-upgrade v1.2.0 --upgrade-height <h> \
 #     --upgrade-info "$(cat upgrade-info.json)" --title ... --summary ... --deposit ... --from ...
 #
-# Environment: REPO=IT-Kamianets/blockchain-constructor-chain, NAME=demod
+# Environment: REPO=IT-Kamianets/blockchain-constructor-chain, BINARY=demod
 set -euo pipefail
 
 VERSION=${1:?release tag, such as v1.2.0}
 REPO=${REPO:-IT-Kamianets/blockchain-constructor-chain}
-NAME=${NAME:-demod}
+BINARY=${BINARY:-demod}
 BASE="https://github.com/$REPO/releases/download/$VERSION"
 
 SUMS=$(curl -fsSL "$BASE/checksums.txt")
@@ -23,7 +23,7 @@ printf '{\n  "binaries": {\n'
 for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
   os=${target%/*}
   arch=${target#*/}
-  archive="${NAME}_${VERSION}_${os}_${arch}.tar.gz"
+  archive="${BINARY}_${VERSION}_${os}_${arch}.tar.gz"
   sum=$(echo "$SUMS" | awk -v f="$archive" '$2 == f {print $1}')
   [ -n "$sum" ] || { echo "no $archive in the checksums of $VERSION" >&2; exit 1; }
   $first || printf ',\n'
