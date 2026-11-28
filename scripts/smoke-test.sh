@@ -24,6 +24,7 @@ for _ in $(seq 1 60); do "$BIN" status --home "$HOME_DIR" >/dev/null 2>&1 && bre
 sleep 3
 
 D="$BIN --home $HOME_DIR --keyring-backend test"
+RPC=http://127.0.0.1:26657
 TX="--chain-id $CHAIN_ID --yes --output json --gas auto --gas-adjustment 1.5 --fees 50000$DENOM"
 ALICE=$($D keys show alice -a)
 BOB=$($D keys show bob -a)
@@ -33,8 +34,15 @@ tx() { # tx args...: sends once, waits for the block, fails on a non-zero code
   local out hash res
   out=$($D tx "$@" $TX 2>/tmp/smoke-tx.err) || { cat /tmp/smoke-tx.err; fail "tx $*"; }
   hash=$(echo "$out" | jq -r .txhash)
-  for _ in $(seq 1 30); do res=$($D query tx "$hash" --output json 2>/dev/null) && break; sleep 1; done
-  [ "$(echo "$res" | jq -r .code)" = "0" ] || fail "tx $* failed: $(echo "$res" | jq -r .raw_log)"
+  [ "$(echo "$out" | jq -r .code)" = "0" ] || fail "tx $* rejected: $(echo "$out" | jq -r .raw_log)"
+  # The result comes from the CometBFT RPC once the transaction is in a block.
+  for _ in $(seq 1 30); do
+    res=$(curl -s "$RPC/tx?hash=0x$hash" | jq -c '.result.tx_result // empty')
+    [ -n "$res" ] && break
+    sleep 1
+  done
+  [ -n "$res" ] || fail "tx $* was not included in a block"
+  [ "$(echo "$res" | jq -r .code)" = "0" ] || fail "tx $* failed: $(echo "$res" | jq -r .log)"
 }
 must_fail() { # tx args...: the transaction must be rejected
   if $D tx "$@" $TX >/dev/null 2>&1; then
@@ -61,7 +69,7 @@ cat > /tmp/smoke-proposal.json <<JSON
     {"@type": "/itkamianets.identity.v1.MsgSetRole", "authority": "$GOV", "role": {"name": "issuer", "description": "may create tokens", "admin": "$ALICE"}},
     {"@type": "/itkamianets.token.v1.MsgUpdateParams", "authority": "$GOV", "params": {"creation_fee": [], "allowed_creators": [], "creator_role": "issuer"}}
   ],
-  "deposit": "10000000$DENOM",
+  "deposit": "100000000$DENOM",
   "title": "Issuer role",
   "summary": "Only issuers create tokens",
   "expedited": true
@@ -83,13 +91,13 @@ tx identity grant-role issuer "$BOB" --from alice
 tx token create-denom gold --from bob
 
 echo "== rewards: a program pays out in the end blocker"
-NOW=$($D status | jq -r '.sync_info.latest_block_time // .SyncInfo.latest_block_time')
+NOW=$($BIN status --home "$HOME_DIR" | jq -r '.sync_info.latest_block_time // .SyncInfo.latest_block_time')
 START=$(date -u -d "$NOW + 5 seconds" +%Y-%m-%dT%H:%M:%SZ)
 END=$(date -u -d "$NOW + 10 minutes" +%Y-%m-%dT%H:%M:%SZ)
 tx rewards create-program activity "1000000$DENOM" "100000$DENOM" "$START" "$END" 5s --from alice
 PROG=$($D query rewards programs --output json | jq -r '.programs[-1].id')
 BEFORE=$($D query bank balance "$BOB" "$DENOM" --output json | jq -r .balance.amount)
-tx rewards report-weights "$PROG" "[{\"address\":\"$BOB\",\"weight\":\"1\"}]" --from alice
+tx rewards report-weights "$PROG" "{\"address\":\"$BOB\",\"weight\":\"1\"}" --from alice
 for _ in $(seq 1 30); do
   AFTER=$($D query bank balance "$BOB" "$DENOM" --output json | jq -r .balance.amount)
   [ "$AFTER" != "$BEFORE" ] && break

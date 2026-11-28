@@ -103,3 +103,23 @@ govulncheck:
 	@govulncheck ./...
 
 .PHONY: govet govulncheck
+###################
+###  The chain  ###
+###################
+
+# chain.yaml is the source of truth: these targets apply it.
+spec:
+	@go tool blockchain-chain validate
+	@go tool blockchain-chain ignite --network local
+
+serve: spec
+	ignite cosmos chain serve
+
+smoke-test:
+	scripts/smoke-test.sh
+
+build:
+	@mkdir -p build
+	go build -mod=readonly $(BUILD_FLAGS) -o build/$(APPNAME)d ./cmd/$(APPNAME)d
+
+.PHONY: spec serve smoke-test build

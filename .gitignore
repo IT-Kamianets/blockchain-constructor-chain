@@ -1,9 +1,10 @@
-vue/node_modules
-vue/dist
-release/
+*.dot
+*.ign
+*.log
+.DS_Store
 .idea/
 .vscode/
-.DS_Store
-*.dot
-*.log
-*.ign
+build/
+release/
+vue/dist
+vue/node_modules
