@@ -128,7 +128,8 @@ build:
 # pass the public endpoints: make site RPC=https://rpc.example REST=https://api.example
 RPC ?= http://localhost:26657
 REST ?= http://localhost:1317
+REPO ?= https://github.com/IT-Kamianets/blockchain-constructor-chain
 site:
-	go run tools/sitegen.go -rpc $(RPC) -rest $(REST)
+	go tool blockchain-chain site -rpc $(RPC) -rest $(REST) -repo $(REPO)
 
 .PHONY: site

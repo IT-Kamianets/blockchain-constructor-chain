@@ -17,7 +17,7 @@ jobs:
         run: |
           go tool blockchain-chain validate
           go tool blockchain-chain ignite --network local
-          go run tools/sitegen.go
+          go tool blockchain-chain site -repo https://github.com/${{ github.repository }}
           git diff --exit-code -- config.yml app/chainspec docs/chain.json \
             || { echo "run make spec site and commit the result"; exit 1; }
       - run: go vet ./...

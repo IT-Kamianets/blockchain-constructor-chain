@@ -126,8 +126,8 @@ github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/cloudmock v0.55.0/go.mod h1:vB2GH9GAYYJTO3mEn8oYwzEdhlayZIdQz6zdzgUIRvA=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.55.0 h1:0s6TxfCu2KHkkZPnBfsQ2y5qia0jl3MMrmBhu3nCOYk=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping v0.55.0/go.mod h1:Mf6O40IAyB9zR/1J8nGDDPirZQQPbYJni8Yisy7NTMc=
-github.com/IT-Kamianets/blockchain-chain v0.2.0 h1:epcxMaIKWbq/x6d8RvEFy7XHYVC5/ttaGNJotRRHDQY=
-github.com/IT-Kamianets/blockchain-chain v0.2.0/go.mod h1:RRt8Ojpex6Ak4ZgOwOPQCBvjl/7CGfr/21aDiYeRLEc=
+github.com/IT-Kamianets/blockchain-chain v0.3.0 h1:f/WxE/wZI/IUiMIOmg6hmWf2XtbN5bVOabcFIjXagrQ=
+github.com/IT-Kamianets/blockchain-chain v0.3.0/go.mod h1:RRt8Ojpex6Ak4ZgOwOPQCBvjl/7CGfr/21aDiYeRLEc=
 github.com/IT-Kamianets/blockchain-core v0.2.0 h1:dQ6XHf/i3sBTEsYuRQUVw90HaQe1XvOrjWBB7lW/1nI=
 github.com/IT-Kamianets/blockchain-core v0.2.0/go.mod h1:jSe2zlItR2h9S6HXjxFtl1QiWVSmv/oEwKxVDHNobNY=
 github.com/IT-Kamianets/blockchain-identity v0.1.0 h1:dj2LyunPrDUVGt4QQf1yIouw54M7DFL0lEw6hrQD5ss=

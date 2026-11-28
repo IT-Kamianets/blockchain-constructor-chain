@@ -52,7 +52,8 @@ sed -i -E "s#(description: ).*#\1A chain created from the IT Kamianets Sovereign
 go mod tidy >/dev/null
 go tool blockchain-chain validate
 go tool blockchain-chain ignite --network local --force >/dev/null
-go run tools/sitegen.go -repo "https://${MODULE}" >/dev/null
+go tool blockchain-chain site -repo "https://${MODULE}" >/dev/null
+sed -i "s#^REPO ?= .*#REPO ?= https://${MODULE}#" Makefile
 go build ./...
 
 echo
