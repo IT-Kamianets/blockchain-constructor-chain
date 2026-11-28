@@ -132,8 +132,8 @@ github.com/IT-Kamianets/blockchain-core v0.2.0 h1:dQ6XHf/i3sBTEsYuRQUVw90HaQe1Xv
 github.com/IT-Kamianets/blockchain-core v0.2.0/go.mod h1:jSe2zlItR2h9S6HXjxFtl1QiWVSmv/oEwKxVDHNobNY=
 github.com/IT-Kamianets/blockchain-identity v0.1.0 h1:dj2LyunPrDUVGt4QQf1yIouw54M7DFL0lEw6hrQD5ss=
 github.com/IT-Kamianets/blockchain-identity v0.1.0/go.mod h1:RikglK3D6iE8pStFgGaTuhV98sRlTTJfOE9AuHJqOaE=
-github.com/IT-Kamianets/blockchain-rewards v0.1.0 h1:opBmEy6PvCurtANC0SzuVHRlwRiryWwfYeHIQHUkigA=
-github.com/IT-Kamianets/blockchain-rewards v0.1.0/go.mod h1:wNeUu0cwP/IUfyCyO1M/TcX8KtVZNDk/T7ElFA8fTqY=
+github.com/IT-Kamianets/blockchain-rewards v0.1.1 h1:6UXr/aABoAoibDMpKUDlpSiv84m8WlFsNu9/0U34+t8=
+github.com/IT-Kamianets/blockchain-rewards v0.1.1/go.mod h1:wNeUu0cwP/IUfyCyO1M/TcX8KtVZNDk/T7ElFA8fTqY=
 github.com/IT-Kamianets/blockchain-token v0.2.0 h1:3IwYToWUqo0N1Ep/Gz597lE7coRrZBSoA84UHCbIPsw=
 github.com/IT-Kamianets/blockchain-token v0.2.0/go.mod h1:iKAKMQMwWOpaC8GXvrwCpLadYJrz8bJPE5TyRJqz5Nk=
 github.com/Knetic/govaluate v3.0.1-0.20171022003610-9aa49832a739+incompatible/go.mod h1:r7JcOSlj0wfOMncg0iLm8Leh48TZaKVeNIfJntJ2wa0=

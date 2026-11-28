@@ -22,7 +22,7 @@ require (
 	cosmossdk.io/tools/confix v0.2.0-rc.4
 	github.com/IT-Kamianets/blockchain-core v0.2.0
 	github.com/IT-Kamianets/blockchain-identity v0.1.0
-	github.com/IT-Kamianets/blockchain-rewards v0.1.0
+	github.com/IT-Kamianets/blockchain-rewards v0.1.1
 	github.com/IT-Kamianets/blockchain-token v0.2.0
 	github.com/cometbft/cometbft v0.40.0
 	github.com/cosmos/cosmos-db v1.1.3
