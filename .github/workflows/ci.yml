@@ -29,6 +29,8 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Ignite reads the git history for the version
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
