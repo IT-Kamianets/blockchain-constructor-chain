@@ -129,6 +129,6 @@ build:
 RPC ?= http://localhost:26657
 REST ?= http://localhost:1317
 site:
-	go run ./tools/sitegen -rpc $(RPC) -rest $(REST)
+	go run tools/sitegen.go -rpc $(RPC) -rest $(REST)
 
 .PHONY: site

@@ -1,7 +1,9 @@
+//go:build ignore
+
 // Command sitegen writes docs/chain.json, the settings of the chain's website,
 // from chain.yaml, so the website never disagrees with the chain.
 //
-//	go run ./tools/sitegen -network local -rpc http://localhost:26657 -rest http://localhost:1317
+//	go run tools/sitegen.go -network local -rpc http://localhost:26657 -rest http://localhost:1317
 package main
 
 import (

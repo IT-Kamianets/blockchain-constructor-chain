@@ -39,7 +39,7 @@ files | xargs grep -lE "${OLD_NAME}d\b|\.${OLD_NAME}\b" 2>/dev/null | xargs -r s
 sed -i "s#^APPNAME := .*#APPNAME := ${NAME}#" Makefile
 sed -i "s#Name = \"${OLD_NAME}\"#Name = \"${NAME}\"#" app/app.go
 # the native coin denom in scripts and the kit
-files | xargs grep -l "u${OLD_DISPLAY}\b" 2>/dev/null | grep -v '^chain.yaml$' | xargs -r sed -i -E "s#\bu${OLD_DISPLAY}\b#u${DISPLAY}#g"
+files | xargs grep -l "u${OLD_DISPLAY}\b" 2>/dev/null | grep -v '^chain.yaml$' | xargs -r sed -i -E "s#(^|[^a-z])u${OLD_DISPLAY}\b#\1u${DISPLAY}#g"
 # repository links
 files | xargs grep -l "$OLD_REPO" 2>/dev/null | xargs -r sed -i "s#$OLD_REPO#$NEW_REPO#g"
 
@@ -52,7 +52,7 @@ sed -i -E "s#(description: ).*#\1A chain created from the IT Kamianets Sovereign
 go mod tidy >/dev/null
 go tool blockchain-chain validate
 go tool blockchain-chain ignite --network local --force >/dev/null
-go run ./tools/sitegen -repo "https://${MODULE}" >/dev/null
+go run tools/sitegen.go -repo "https://${MODULE}" >/dev/null
 go build ./...
 
 echo
