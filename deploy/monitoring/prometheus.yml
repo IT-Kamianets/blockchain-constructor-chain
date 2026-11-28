@@ -1,0 +1,8 @@
+# CometBFT exposes its metrics on :26660 when prometheus = true in config.toml
+# (deploy/scripts/init-node.sh turns it on).
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: cometbft
+    static_configs:
+      - targets: ["node:26660"]
