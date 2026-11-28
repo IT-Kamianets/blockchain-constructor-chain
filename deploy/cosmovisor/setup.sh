@@ -32,4 +32,5 @@ DAEMON_RESTART_AFTER_UPGRADE=true
 UNSAFE_SKIP_BACKUP=false
 ENV
 echo "wrote $ENV_FILE"
-echo "next   sudo cp deploy/systemd/demod.service /etc/systemd/system/ && sudo systemctl enable --now demod"
+echo "next   sudo cp $ENV_FILE /etc/default/$NAME"
+echo "       sudo cp deploy/systemd/$NAME.service /etc/systemd/system/ && sudo systemctl enable --now $NAME"

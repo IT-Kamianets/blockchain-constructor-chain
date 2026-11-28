@@ -27,6 +27,7 @@ make build && sudo install build/demod /usr/local/bin/
 ```
 SEEDS=<id@host:26656> deploy/scripts/init-node.sh <moniker> <chain-id> <genesis-url> <genesis-sha256>
 deploy/cosmovisor/setup.sh
+sudo cp deploy/cosmovisor/cosmovisor.env /etc/default/demod
 sudo cp deploy/systemd/demod.service /etc/systemd/system/   # edit User and paths first
 sudo systemctl daemon-reload && sudo systemctl enable --now demod
 demod status | jq .sync_info.catching_up                     # wait for false

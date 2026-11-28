@@ -35,6 +35,7 @@ files() { git ls-files | grep -vE '^(go\.sum|docs/static/openapi\.json)$'; }
 files | xargs grep -l "$OLD_MODULE" 2>/dev/null | xargs -r sed -i "s#$OLD_MODULE#$MODULE#g"
 # binary, app name and home folder
 [ -d "cmd/${OLD_NAME}d" ] && git mv "cmd/${OLD_NAME}d" "cmd/${NAME}d"
+[ -f "deploy/systemd/${OLD_NAME}d.service" ] && git mv "deploy/systemd/${OLD_NAME}d.service" "deploy/systemd/${NAME}d.service"
 files | xargs grep -lE "${OLD_NAME}d\b|\.${OLD_NAME}\b" 2>/dev/null | xargs -r sed -i -E "s#\b${OLD_NAME}d\b#${NAME}d#g; s#\.${OLD_NAME}\b#.${NAME}#g"
 sed -i "s#^APPNAME := .*#APPNAME := ${NAME}#" Makefile
 sed -i "s#Name = \"${OLD_NAME}\"#Name = \"${NAME}\"#" app/app.go
