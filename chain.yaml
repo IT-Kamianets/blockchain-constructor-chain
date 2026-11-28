@@ -1,0 +1,46 @@
+# chain.yaml: what this chain is. Everything else is generated from it.
+#   go tool blockchain-chain validate
+#   go tool blockchain-chain ignite --network local    (writes config.yml and app/chainspec)
+# Rename the chain: change chain.id, chain.prefix and coin before the first launch.
+# The prefix and the coin cannot change after a public launch.
+
+version: 1
+
+chain:
+  id: demo-local-1        # <name>-<revision>; change the revision when the chain restarts from a new genesis
+  name: Demo Chain
+  prefix: demo            # every address starts with demo1...
+  description: A chain created from the IT Kamianets Sovereign chain constructor.
+
+coin:
+  name: Demo Coin
+  symbol: DEMO
+  display: demo
+  exponent: 6             # 1 demo = 10^6 udemo
+
+# The local development network. Balances are in display units.
+accounts:
+  - name: alice
+    balance: "1000000"
+  - name: bob
+    balance: "500000"
+validators:
+  - name: alice
+    bonded: "100000"
+
+# Module parameters, merged into genesis. Short periods are for local development.
+modules:
+  staking:
+    unbonding_time: 1814400s
+  gov:
+    voting_period: 120s
+    expedited_voting_period: 60s
+
+# A public network needs real addresses; the tooling never generates keys for it.
+# networks:
+#   testnet:
+#     chain_id: demo-test-1
+#     accounts:
+#       - { name: founder, address: demo1..., balance: "10000000" }
+#     validators:
+#       - { name: founder, bonded: "1000000" }
