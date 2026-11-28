@@ -5,8 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BIN=demod
-HOME_DIR="${HOME}/.demo"
+APP=$(grep -m1 '^APPNAME :=' Makefile | awk '{print $3}')
+BIN=${APP}d
+HOME_DIR="${HOME}/.${APP}"
 CHAIN_ID=$(grep -m1 -E '^\s+id:' chain.yaml | awk '{print $2}')
 DENOM=u$(grep -m1 -E '^\s+display:' chain.yaml | awk '{print $2}')
 fail() { echo "FAIL: $*" >&2; exit 1; }
