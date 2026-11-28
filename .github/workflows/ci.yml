@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: chain.yaml is valid and the generated files are up to date
+        run: |
+          go tool blockchain-chain validate
+          go tool blockchain-chain ignite --network local
+          go run ./tools/sitegen
+          git diff --exit-code -- config.yml app/chainspec docs/chain.json \
+            || { echo "run make spec site and commit the result"; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
+      - run: make build
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: install Ignite CLI
+        run: |
+          curl -fsSL https://github.com/ignite/cli/releases/download/v30.0.0-rc.2/ignite_30.0.0-rc.2_linux_amd64.tar.gz | tar -xz ignite
+          sudo install ignite /usr/local/bin/ignite
+          ignite version | head -3
+      - name: start the chain and check every framework module
+        run: scripts/smoke-test.sh
